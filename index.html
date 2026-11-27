@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refill Point | The Empty Bottle Problem</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Refill Point home">
+      <span class="brand-mark">💧</span>
+      <span>
+        <strong>refill point</strong>
+        <small>P16 · The Empty Bottle Problem</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#points">Water points</a>
+      <a class="nav-link" href="#how-it-works">How it works</a>
+      <a class="nav-link" href="#report">Report a problem</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-width" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> HOSTEL REFILL GUIDE</span>
+        <h1>Your next refill<br><span>starts here.</span></h1>
+        <p class="hero-text">Find a listed water point, check its latest status and choose where to go before you start walking.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#points">Find a water point <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#report">Something not working?</a>
+        </div>
+        <p class="hero-note">A simple status-board concept for hostel students.</p>
+      </div>
+
+      <div class="hero-visual" aria-label="Water point status overview">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="water-illustration">💧</div>
+        <div class="floating-card floating-card-top">
+          <span class="mini-icon">⌖</span>
+          <span><small>QUICK CHECK</small><strong>Check before you go</strong></span>
+        </div>
+        <div class="floating-card floating-card-bottom">
+          <span class="status-dot status-working"></span>
+          <span><small>STATUS LABEL</small><strong>WORKING</strong></span>
+          <span class="card-check">✓</span>
+        </div>
+        <span class="visual-caption">LOCATION · STATUS · NEXT STEP</span>
+      </div>
+    </section>
+
+    <section class="overview page-width" aria-label="Status summary">
+      <div class="overview-heading">
+        <div>
+          <span class="section-kicker">AT A GLANCE</span>
+          <h2>Water point overview</h2>
+        </div>
+        <span class="demo-tag">DEMO ENTRIES</span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card stat-total">
+          <span class="stat-icon">◉</span>
+          <span class="stat-number" id="totalCount">3</span>
+          <span class="stat-label">Listed points</span>
+        </article>
+        <article class="stat-card stat-ready">
+          <span class="stat-icon">✓</span>
+          <span class="stat-number" id="workingCount">1</span>
+          <span class="stat-label">Marked working</span>
+        </article>
+        <article class="stat-card stat-check">
+          <span class="stat-icon">!</span>
+          <span class="stat-number" id="checkCount">1</span>
+          <span class="stat-label">Need a check</span>
+        </article>
+        <article class="stat-card stat-off">
+          <span class="stat-icon">×</span>
+          <span class="stat-number" id="offCount">1</span>
+          <span class="stat-label">Out of service</span>
+        </article>
+      </div>
+      <p class="data-note"><span>ⓘ</span> These are prototype entries, not live hostel updates. Confirm a point's condition before relying on it.</p>
+    </section>
+
+    <section class="points-section" id="points">
+      <div class="page-width">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">CHOOSE A REFILL POINT</span>
+            <h2>Find a water point</h2>
+            <p>Search the listed points or filter them by their displayed status.</p>
+          </div>
+          <div class="point-tools">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="searchInput" placeholder="Search location..." aria-label="Search water points">
+            </label>
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="working">Working</option>
+              <option value="check">Check needed</option>
+              <option value="off">Out of service</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="manage-points-bar">
+          <div><strong>Manage water points</strong><small>Add a new point or update its details and status.</small></div>
+          <button class="button button-add" id="showPointForm" type="button">＋ Add water point</button>
+        </div>
+
+        <form class="point-editor" id="pointForm" hidden>
+          <div class="editor-heading"><div><span class="section-kicker">WATER POINT DETAILS</span><h3 id="pointFormTitle">Add a water point</h3></div><button class="close-editor" id="cancelPointForm" type="button" aria-label="Close form">×</button></div>
+          <input type="hidden" id="editPointId">
+          <div class="editor-grid">
+            <div><label for="newPointName">Point name</label><input id="newPointName" type="text" placeholder="e.g. Water Point D" required></div>
+            <div><label for="newPointLocation">Location</label><input id="newPointLocation" type="text" placeholder="e.g. Hostel Section C · Ground floor" required></div>
+            <div><label for="newPointStatus">Current status</label><select id="newPointStatus" required><option value="working">WORKING</option><option value="check">CHECK NEEDED</option><option value="off">OUT OF SERVICE</option></select></div>
+            <div><label for="newPointCheck">Last check / update</label><input id="newPointCheck" type="text" placeholder="e.g. Today, 10:30 AM or Not confirmed"></div>
+            <div class="editor-wide"><label for="newPointAction">Next action</label><input id="newPointAction" type="text" placeholder="e.g. Use if suitable / Verify first"></div>
+            <div class="editor-wide"><label for="newPointDetail">Additional details</label><textarea id="newPointDetail" rows="2" placeholder="Add directions, floor information or other useful details..."></textarea></div>
+          </div>
+          <div class="editor-actions"><button class="button button-add" type="submit">Save water point</button><button class="cancel-button" id="cancelPointForm2" type="button">Cancel</button></div>
+          <p class="editor-feedback" id="pointFormFeedback" role="status"></p>
+        </form>
+
+        <div class="points-grid" id="pointsGrid">
+          <!-- Water point cards are added by JavaScript. -->
+        </div>
+        <p class="empty-state" id="emptyState" hidden>No water points match your search.</p>
+
+        <aside class="status-guide">
+          <div class="status-guide-title">
+            <span class="guide-symbol">i</span>
+            <div><strong>What do the labels mean?</strong><small>Understand the status before choosing a point.</small></div>
+          </div>
+          <div class="status-guide-items">
+            <div><span class="status-pill working">WORKING</span><p>Listed as checked and available in this demo.</p></div>
+            <div><span class="status-pill check">CHECK NEEDED</span><p>The current status has not been confirmed.</p></div>
+            <div><span class="status-pill off">OUT OF SERVICE</span><p>A fault is recorded in this demo. Choose another point.</p></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how-section page-width" id="how-it-works">
+      <div class="section-heading simple-heading">
+        <div>
+          <span class="section-kicker">A QUICK REFILL JOURNEY</span>
+          <h2>How it works</h2>
+          <p>Four simple steps from an empty bottle to the next refill.</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span><span class="step-icon">⌕</span>
+          <h3>Check the board</h3><p>Look through the listed water points and their status.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span><span class="step-icon">✓</span>
+          <h3>Choose a point</h3><p>Pick a suitable option. If its status is unclear, verify it first.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span><span class="step-icon">➜</span>
+          <h3>Follow the signs</h3><p>Use the matching floor sign or direction information.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">04</span><span class="step-icon">↗</span>
+          <h3>Report a problem</h3><p>Share a fault so the proposed updater can check it.</p>
+        </article>
+      </div>
+      <div class="direction-strip">
+        <div class="direction-strip-icon">➜</div>
+        <div><strong>Need to find the way?</strong><p>Use the location and floor information shown for the selected point, then follow the matching hostel signs.</p></div>
+        <a href="#points">Browse points <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="report-section" id="report">
+      <div class="page-width report-layout">
+        <div class="report-copy">
+          <span class="section-kicker">HELP KEEP THE BOARD USEFUL</span>
+          <h2>Something not right<br>at a water point?</h2>
+          <p>Send a short report with the point name and the issue you noticed. In the proposed process, an assigned updater checks the report before changing the displayed status.</p>
+          <div class="report-reminder"><span>!</span><p><strong>Good to know</strong><br>A report is not an automatic status change. The point should be checked before its status is updated.</p></div>
+        </div>
+
+        <form class="report-form" id="reportForm">
+          <div class="form-heading">
+            <div><span class="section-kicker">FAULT REPORT</span><h3>Report a problem</h3></div>
+            <span class="form-icon">↗</span>
+          </div>
+          <label for="pointSelect">Water point</label>
+          <select id="pointSelect" name="point" required>
+            <option value="">Choose a water point</option>
+          </select>
+
+          <label for="problemType">Problem noticed</label>
+          <select id="problemType" name="problem" required>
+            <option value="">Select a problem</option>
+            <option>Not working</option>
+            <option>No water</option>
+            <option>Dirty area</option>
+            <option>Tap or flow issue</option>
+            <option>Other</option>
+          </select>
+
+          <label for="reportDate">Date noticed</label>
+          <input type="date" id="reportDate" name="date" required>
+
+          <label for="reportDetails">Extra detail <span>(optional)</span></label>
+          <textarea id="reportDetails" name="details" rows="3" placeholder="Add a short description..."></textarea>
+
+          <button class="button button-submit" type="submit">Submit report <span>→</span></button>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          <p class="privacy-note">No personal details are needed. This demo saves reports only in this browser.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="report-list-section page-width" id="submittedReports">
+      <div class="section-heading simple-heading">
+        <div>
+          <span class="section-kicker">REPORT LOG · THIS DEVICE</span>
+          <h2>Submitted reports</h2>
+          <p>Reports submitted in this browser appear here for demonstration.</p>
+        </div>
+        <button class="clear-button" id="clearReports" type="button">Clear demo reports</button>
+      </div>
+      <div class="report-list" id="reportList">
+        <p class="no-reports">No reports submitted yet.</p>
+      </div>
+    </section>
+
+    <section class="update-flow">
+      <div class="page-width update-inner">
+        <div><span class="section-kicker">PROPOSED UPDATE PROCESS</span><h2>From report to status update</h2></div>
+        <div class="update-steps">
+          <div><b>1</b><span><strong>Student</strong><small>Reports an issue.</small></span></div>
+          <span class="flow-arrow">→</span>
+          <div><b>2</b><span><strong>Assigned updater</strong><small>Checks the report.</small></span></div>
+          <span class="flow-arrow">→</span>
+          <div><b>3</b><span><strong>Board updater</strong><small>Updates status and time.</small></span></div>
+          <span class="flow-arrow">→</span>
+          <div><b>4</b><span><strong>Verified point</strong><small>Marked working only after checking.</small></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page-width footer-inner">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">💧</span><span><strong>refill point</strong><small>P16 · The Empty Bottle Problem</small></span></a>
+      <p>Hostel Water Point Status Board · Student prototype</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
