@@ -1,29 +1,39 @@
-# P16 — The Empty Bottle Problem
 
-A student design-thinking project focused on helping students find a convenient and reliable place to refill their water bottles.
+# P16 - The Empty Bottle Problem
 
-## Project Links
+**A campus-wide water point status and refill guide**
 
-- **Live Demo:** https://i-yuvan.github.io/p16-the-empty-bottle-problem/
-- **GitHub Repository:** https://github.com/i-Yuvan/p16-the-empty-bottle-problem
-
-> The Live Demo link will work after GitHub Pages is enabled for this repository.
+**Live Demo:** https://i-yuvan.github.io/p16-the-empty-bottle-problem/  
+**GitHub Repository:** https://github.com/i-Yuvan/p16-the-empty-bottle-problem
 
 ## About the Project
 
-Students may have difficulty finding a nearby drinking-water point that is working, easy to locate, and suitable for refilling. This project explores a simple way to make water-point information easier to check.
+Students and other people on a university campus may have difficulty finding a nearby drinking-water point that is working, clean, and convenient to use. Water points can be difficult to locate, may be crowded, or may not be available when someone needs a refill.
 
-The selected concept is **Idea B — Hostel Water Point Status Board**. The website prototype demonstrates how users can view, add, edit, search, and manage water-point information.
+This project explores how a simple status board can help people find water points across the university campus and understand their reported condition before walking there.
 
-## Prototype Features
+## Selected Concept
 
-- View the water-point cards and their displayed status.
-- Search and filter the listed water points.
+**University Water Point Status Board**
+
+The selected concept is a simple way to display campus water points with their location and current status. It is intended to support the whole university campus, not only hostel areas.
+
+## Website Features
+
+- View water points and their locations.
+- Search for a water point and filter by status.
+- Open a point to view more information.
 - Add a new water point.
-- Edit the details of an existing water point.
+- Edit the details of an existing point.
 - Remove a water point.
-- Submit a fault report and view locally saved reports.
-- Save prototype changes in the browser using local storage.
+- Submit a report about a water point.
+- View reports saved in the browser.
+
+## Prototype Note
+
+This website is a student project prototype. The starter water points and their statuses are demonstration entries and are not verified live university data.
+
+The website saves water points and reports in the browser's local storage on the same device and browser. Reports are not automatically sent to university staff, and submitting a report does not automatically change a water point's status.
 
 ## Technologies Used
 
@@ -35,26 +45,23 @@ No external framework is required.
 
 ## Project Files
 
-| File | Purpose |
-|---|---|
-| `index.html` | Website structure and content |
-| `styles.css` | Website design and layout |
-| `script.js` | Website interactions and local storage |
+p16-the-empty-bottle-problem/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
 
-## Run the Website Locally
+## How to Run Locally
 
 1. Download or clone this repository.
-2. Keep `index.html`, `styles.css`, and `script.js` in the same folder.
+2. Keep `index.html`, `styles.css`, `script.js`, and `README.md` in the same folder.
 3. Open `index.html` in a web browser.
 
-## Important Prototype Notes
+## Design Thinking Project
 
-- The starting water-point entries are sample/demo entries. They are not verified live locations on the LPU campus.
-- The website is a front-end prototype. It does not connect to a live campus database or automatically receive updates from facility staff.
-- Water-point changes and fault reports are stored locally in the browser. They are not sent to hostel or maintenance staff.
+This project was developed as part of the INT335 Design Thinking course. It follows the project journey from understanding the water-refill problem to selecting a concept, preparing a prototype, and presenting the final solution.
 
-## Project Context
+## Team
 
-**Project Code:** P16  
-**Project Name:** The Empty Bottle Problem  
-**Selected Concept:** Hostel Water Point Status Board
+P16 - The Empty Bottle Problem  
+INT335 Design Thinking | Lovely Professional University
