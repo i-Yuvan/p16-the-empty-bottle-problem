@@ -45,11 +45,11 @@ No external framework is required.
 
 ## Project Files
 
-p16-the-empty-bottle-problem/
-├── index.html
-├── styles.css
-├── script.js
-└── README.md
+| File | Purpose |
+|---|---|
+| `index.html` | Website structure and content |
+| `styles.css` | Website design and layout |
+| `script.js` | Website interactions and local storage |
 
 ## How to Run Locally
 
@@ -61,7 +61,7 @@ p16-the-empty-bottle-problem/
 
 This project was developed as part of the INT335 Design Thinking course. It follows the project journey from understanding the water-refill problem to selecting a concept, preparing a prototype, and presenting the final solution.
 
-## Team
+## Team 5
 
 P16 - The Empty Bottle Problem  
 INT335 Design Thinking | Lovely Professional University
